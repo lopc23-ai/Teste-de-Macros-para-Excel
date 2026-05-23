@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+  <title>Apropriação Apoema — SIAN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Apropriação Apoema — SIAN</h1>
+    <p>Diário do dia • Salvo no aparelho</p>
+  </header>
+
+  <main>
+    <section class="card" id="dashboard"></section>
+
+    <section class="card">
+      <h2>Novo lançamento</h2>
+      <form id="entryForm" class="grid"></form>
+      <div class="actions">
+        <button id="saveEntry" type="button">Salvar lançamento</button>
+        <button id="resetForm" type="button" class="secondary">Limpar</button>
+      </div>
+      <small id="unitHint"></small>
+    </section>
+
+    <section class="card">
+      <h2>Lançamentos do dia</h2>
+      <div class="filters">
+        <select id="filterLocal"><option value="">Todos os locais</option></select>
+        <select id="filterGrupo"><option value="">Todos os grupos</option></select>
+      </div>
+      <div id="entriesList"></div>
+    </section>
+
+    <section class="card grouped">
+      <h2>Ações</h2>
+      <div class="group">
+        <h3>Lançamentos</h3>
+        <button id="closeDiary">Fechar diário</button>
+      </div>
+      <div class="group">
+        <h3>Relatórios</h3>
+        <button id="txtReport">Gerar relatório para WhatsApp</button>
+      </div>
+      <div class="group">
+        <h3>Exportações</h3>
+        <button id="exportDay">Exportar dia atual</button>
+        <button id="exportMonth">Exportar mês atual</button>
+      </div>
+      <div class="group">
+        <h3>Segurança dos dados</h3>
+        <button id="backup">Guardar cópia de segurança</button>
+        <input id="restoreFile" type="file" accept="application/json" hidden />
+        <button id="restore">Recuperar cópia salva</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cadastros (edição rápida)</h2>
+      <p>Use o botão para ativar/desativar itens dos cadastros principais.</p>
+      <button id="openRegistry">Abrir cadastros</button>
+      <div id="registryModal" class="modal hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="saveStatus">Salvo.</span>
+    <span id="lastSave"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
